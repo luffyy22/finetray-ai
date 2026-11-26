@@ -1,3 +1,4 @@
+🔗Colab notebook: https://colab.research.google.com/drive/1tDo0dgvGZTZCuO0T6l1J-nRKV9HlQ6uJ?usp=sharing
 # Finetray AI: Expense Categorization, Subscription Detection & Smart Insights
 
 Small AI feature for Finetray (expense & subscription tracker). Pure Python, runs in Colab or locally.
