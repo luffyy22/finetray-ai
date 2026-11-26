@@ -1,4 +1,6 @@
 """Task 3: smart insights. Numbers are computed from data; text is template-based, so it is always accurate."""
+import os
+import tempfile
 from datetime import date
 
 import pandas as pd
@@ -142,7 +144,7 @@ USAGE = {}
 def generate_insights(expenses, categorizer=None, today=None, usage=None):
     global USAGE
     USAGE = usage or {}
-    categorizer = categorizer or ExpenseCategorizer(corrections_path="/tmp/_ins_corr.json").fit()
+    categorizer = categorizer or ExpenseCategorizer(corrections_path=os.path.join(tempfile.gettempdir(), "_ins_corr.json")).fit()
     today = today or date.today()
     df = to_dataframe(expenses, categorizer)
     subs = detect_subscriptions(expenses, categorizer, today)

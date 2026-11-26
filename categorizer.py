@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import tempfile
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -160,7 +161,7 @@ class ExpenseCategorizer:
 
 
 if __name__ == "__main__":
-    c = ExpenseCategorizer(corrections_path="/tmp/_demo_corrections.json").fit()
+    c = ExpenseCategorizer(corrections_path=os.path.join(tempfile.gettempdir(), "_demo_corrections.json")).fit()
     for s in ["Rs.450 debited for Swiggy", "Netflix Rs.649 deducted",
               "UPI-ZOMATO-zomato@hdfcbank Rs.289 debited from A/c XX4521", "Swiggy pe 450 kharch hue",
               "Rs.1200 bijli bill bhara", "Rs.300 paid to Priya Sharma via UPI"]:

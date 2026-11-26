@@ -1,5 +1,7 @@
 """Task 2: detect recurring subscriptions and predict the next payment date."""
+import os
 import statistics
+import tempfile
 from datetime import date, timedelta
 
 import pandas as pd
@@ -42,7 +44,7 @@ def _monthly_cost(amount, freq):
 
 
 def detect_subscriptions(transactions, categorizer=None, today=None, return_all=False):
-    categorizer = categorizer or ExpenseCategorizer(corrections_path="/tmp/_sub_corr.json").fit()
+    categorizer = categorizer or ExpenseCategorizer(corrections_path=os.path.join(tempfile.gettempdir(), "_sub_corr.json")).fit()
     today = today or date.today()
     df = to_dataframe(transactions, categorizer)
     results = []
