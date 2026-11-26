@@ -61,7 +61,16 @@ with tab2:
     up = st.file_uploader("Optional: upload your own CSV with columns date (YYYY-MM-DD), sms", type="csv")
     txns = TRANSACTIONS
     if up is not None:
-        txns = pd.read_csv(up).to_dict("records")
+        try:
+            uploaded_df = pd.read_csv(up)
+            if not {"date", "sms"}.issubset(uploaded_df.columns):
+                st.error("CSV must contain 'date' and 'sms' columns.")
+            elif uploaded_df.empty:
+                st.error("Your CSV is empty. Please upload a file with transactions.")
+            else:
+                txns = uploaded_df.to_dict("records")
+        except pd.errors.EmptyDataError:
+            st.error("Your CSV is empty. Please upload a file with transactions.")
     subs = detect_subscriptions(txns, cat, today=DEMO_TODAY)
     if subs.empty:
         st.info("No recurring payments found.")
