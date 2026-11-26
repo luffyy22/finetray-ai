@@ -44,3 +44,22 @@ python insights.py        # Task 3
 python evaluate.py        # accuracy + confusion matrix
 streamlit run app.py      # web UI
 ```
+
+## Future work
+
+- Per-user corrections storage.
+- Automated tests.
+- Calibrated rule confidence.
+- Real anonymized SMS data.
+- Live deployment.
+
+## Screenshots
+
+### Expense Categorization
+![Expense Categorization](screenshots/categorization.png)
+
+### Subscription Detection
+![Subscription Detection](screenshots/subscriptions.png)
+
+### Smart Insights
+![Smart Insights](screenshots/insights.png)
