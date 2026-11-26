@@ -90,7 +90,8 @@ with tab2:
 # ---------------- Tab 3 ----------------
 with tab3:
     st.subheader("Your top insights")
-    res = generate_insights(EXPENSES, cat, today=DEMO_TODAY, usage=USAGE_DAYS)
+    insight_expenses = txns if up is not None and txns is not TRANSACTIONS else EXPENSES
+    res = generate_insights(insight_expenses, cat, today=DEMO_TODAY, usage=USAGE_DAYS)
     for i in res["headline"]:
         st.success(f"{i['icon']}  {i['text']}")
     if res["extras"]:
@@ -98,5 +99,5 @@ with tab3:
             for i in res["extras"]:
                 st.info(f"{i['icon']}  {i['text']}")
     st.subheader("This month vs last month (same days)")
-    summ = category_summary(to_dataframe(EXPENSES, cat), DEMO_TODAY)
+    summ = category_summary(to_dataframe(insight_expenses, cat), DEMO_TODAY)
     st.bar_chart(summ[["last_month", "this_month"]])
